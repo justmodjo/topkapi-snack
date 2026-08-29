@@ -20,9 +20,9 @@
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23FF2D7E' stroke-width='3'/%3E%3C/svg%3E">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Polices auto-hébergées (RGPD : aucune requête vers Google Fonts / gstatic) -->
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/hanken-grotesk.latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bricolage-grotesque.latin.woff2" crossorigin>
 
   <link rel="preload" as="image" href="assets/hero-topkapi.webp" type="image/webp" fetchpriority="high">
 
@@ -58,6 +58,19 @@
   </script>
 
   <style>
+    @font-face {
+      font-family: "Hanken Grotesk";
+      src: url("assets/fonts/hanken-grotesk.latin.woff2") format("woff2");
+      font-weight: 400 800;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Bricolage Grotesque";
+      src: url("assets/fonts/bricolage-grotesque.latin.woff2") format("woff2");
+      font-weight: 400 800;
+      font-display: swap;
+    }
+
     /* ============================================================
        DESIGN SYSTEM — Direction A « L'enseigne »
        Un seul accent : le rose néon de l'enseigne réelle.
@@ -118,8 +131,9 @@
 
     .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--s3); }
 
-    .section { padding: var(--s7) 0; }
-    @media (max-width: 640px) { .section { padding: var(--s6) 0; } }
+    /* mobile-first : base = mobile, les @media min-width ajoutent le desktop */
+    .section { padding: var(--s6) 0; }
+    @media (min-width: 641px) { .section { padding: var(--s7) 0; } }
 
     .surface-2 { background: var(--noir-2); }
 
@@ -177,10 +191,11 @@
       align-items: center;
       justify-content: space-between;
       gap: var(--s3);
-      padding: var(--s2) var(--s3);
-      transition: background 0.3s var(--ease), border-color 0.3s var(--ease), padding 0.3s var(--ease);
+      padding: var(--s2);
+      transition: background 0.3s var(--ease), border-color 0.3s var(--ease), transform 0.35s var(--ease);
       border-bottom: 1px solid transparent;
     }
+    .site-header.hidden { transform: translateY(-100%); }
     .site-header.scrolled {
       background: rgba(11, 11, 14, 0.86);
       backdrop-filter: blur(10px);
@@ -199,53 +214,73 @@
     }
     .brand span { color: var(--rose); }
 
-    .nav { display: flex; align-items: center; gap: var(--s4); }
-    .nav ul { display: flex; gap: var(--s3); list-style: none; }
+    /* mobile : nav = tiroir latéral */
+    .nav {
+      position: fixed;
+      inset: 0 0 0 auto;
+      width: min(78vw, 320px);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: var(--s4);
+      padding: var(--s5);
+      background: var(--noir-2);
+      border-left: 1px solid var(--line);
+      transform: translateX(100%);
+      transition: transform 0.4s var(--ease);
+    }
+    .nav.open { transform: translateX(0); }
+    .nav ul { display: flex; flex-direction: column; gap: var(--s2); width: 100%; list-style: none; }
     .nav a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
       text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 400;
-      color: var(--creme-dim);
+      font-size: 1.1rem;
+      color: var(--creme);
       transition: color 0.18s var(--ease);
     }
-    .nav a:hover { color: var(--creme); }
+    .nav a:hover { color: var(--rose-2); }
 
-    .nav-toggle { display: none; }
-
-    @media (max-width: 900px) {
-      .nav ul { gap: var(--s2); }
-      .nav a { font-size: 0.9rem; }
+    .nav-toggle {
+      display: inline-flex;
+      align-items: center; justify-content: center;
+      width: 48px; height: 48px;
+      background: none; border: 1px solid var(--line); border-radius: var(--radius);
+      color: var(--creme); cursor: pointer;
+      transition: border-color 0.18s var(--ease), color 0.18s var(--ease);
     }
-    @media (max-width: 760px) {
-      .site-header { padding: var(--s2); }
-      .nav-toggle {
-        display: inline-flex;
-        align-items: center; justify-content: center;
-        width: 48px; height: 48px;
-        background: none; border: 1px solid var(--line); border-radius: var(--radius);
-        color: var(--creme); cursor: pointer;
-        transition: border-color 0.18s var(--ease), color 0.18s var(--ease);
-      }
-      .nav-toggle:hover { border-color: var(--rose); color: var(--rose-2); }
-      .nav-toggle:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+    .nav-toggle:hover { border-color: var(--rose); color: var(--rose-2); }
+    .nav-toggle:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+
+    .header-cta { display: none; }
+
+    /* desktop : nav horizontale, le tiroir et son CTA disparaissent */
+    @media (min-width: 761px) {
+      .site-header { padding: var(--s2) var(--s3); }
       .nav {
-        position: fixed;
-        inset: 0 0 0 auto;
-        width: min(78vw, 320px);
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: center;
+        position: static;
+        width: auto;
+        margin-left: auto;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-end;
         gap: var(--s4);
-        padding: var(--s5);
-        background: var(--noir-2);
-        border-left: 1px solid var(--line);
-        transform: translateX(100%);
-        transition: transform 0.4s var(--ease);
+        padding: 0;
+        background: none;
+        border: none;
+        transform: none;
       }
-      .nav.open { transform: translateX(0); }
-      .nav ul { flex-direction: column; gap: var(--s2); width: 100%; }
-      .nav a { font-size: 1.1rem; color: var(--creme); display: flex; align-items: center; min-height: 44px; }
-      .header-cta { display: none; }
+      .nav ul { flex-direction: row; gap: var(--s3); width: auto; }
+      .nav a { font-size: 0.95rem; min-height: 0; color: var(--creme-dim); }
+      .nav a:hover { color: var(--creme); }
+      .nav > .btn { display: none; }
+      .nav-toggle { display: none; }
+      .header-cta { display: inline-flex; }
+    }
+    @media (min-width: 901px) {
+      .nav ul { gap: var(--s4); }
     }
 
     /* ============================================================
@@ -348,17 +383,13 @@
     /* ============================================================
        SIGNATURE — LE BERLINER : texte + photo réelle du plat
        ============================================================ */
-    .signature .wrap {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: var(--s6);
-      align-items: center;
-    }
+    .signature .wrap { display: grid; grid-template-columns: 1fr; gap: var(--s4); }
     .signature p { color: var(--creme-dim); }
     .signature .btn { margin-top: var(--s4); }
 
     .signature-photo {
       position: relative;
+      max-width: 460px;
       border-radius: var(--radius);
       overflow: hidden;
       border: 1px solid var(--line);
@@ -379,9 +410,9 @@
       background: linear-gradient(180deg, rgba(11, 11, 14, 0) 0%, rgba(11, 11, 14, 0.88) 100%);
     }
 
-    @media (max-width: 820px) {
-      .signature .wrap { grid-template-columns: 1fr; gap: var(--s4); }
-      .signature-photo { max-width: 460px; }
+    @media (min-width: 821px) {
+      .signature .wrap { grid-template-columns: 1.3fr 1fr; gap: var(--s6); align-items: center; }
+      .signature-photo { max-width: none; }
     }
 
     /* ============================================================
@@ -391,8 +422,8 @@
     .diff-list { display: flex; flex-direction: column; gap: var(--s5); margin-top: var(--s5); }
     .diff-item {
       display: grid;
-      grid-template-columns: 80px 1fr;
-      gap: var(--s3);
+      grid-template-columns: 1fr;
+      gap: var(--s1);
       padding-bottom: var(--s5);
       border-bottom: 1px solid var(--line);
     }
@@ -405,8 +436,8 @@
     }
     .diff-item h3 { font-size: 1.4rem; margin-bottom: var(--s1); }
     .diff-item p { color: var(--creme-dim); }
-    @media (max-width: 640px) {
-      .diff-item { grid-template-columns: 1fr; gap: var(--s1); }
+    @media (min-width: 641px) {
+      .diff-item { grid-template-columns: 80px 1fr; gap: var(--s3); }
     }
 
     /* ============================================================
@@ -442,6 +473,7 @@
       transition: color 0.18s var(--ease), border-color 0.18s var(--ease);
     }
     .menu-nav a:hover { color: var(--creme); border-color: var(--rose); }
+    .menu-nav a.active { color: var(--noir); background: var(--rose); border-color: var(--rose); }
 
     .menu-cat { margin-bottom: var(--s6); scroll-margin-top: 120px; }
     .menu-cat h3 {
@@ -495,14 +527,14 @@
     .avis-platforms li { font-size: 0.95rem; }
     .avis-platforms b { font-family: var(--font-display); color: var(--rose-2); margin-right: var(--s1); }
 
-    .quotes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); }
+    .quotes { display: grid; grid-template-columns: 1fr; gap: var(--s4); }
     .quotes blockquote {
       border-left: 2px solid var(--vert);
       padding-left: var(--s3);
     }
     .quotes blockquote p { font-size: 1.15rem; line-height: 1.5; margin-bottom: var(--s1); }
     .quotes footer { font-size: 0.875rem; color: var(--creme-dim); }
-    @media (max-width: 640px) { .quotes { grid-template-columns: 1fr; } }
+    @media (min-width: 641px) { .quotes { grid-template-columns: 1fr 1fr; } }
 
     /* ============================================================
        HORAIRES
@@ -523,8 +555,8 @@
     /* ============================================================
        ADRESSE / EXTÉRIEUR
        ============================================================ */
-    .adresse .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s6); align-items: center; }
-    .adresse-photo { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+    .adresse .wrap { display: grid; grid-template-columns: 1fr; gap: var(--s4); }
+    .adresse-photo { max-width: 460px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
     .adresse-photo img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center; }
     .adresse address { font-style: normal; font-size: 1.1rem; line-height: 1.8; margin-bottom: var(--s3); }
     .adresse .phone { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-display); font-size: 1.4rem; text-decoration: none; color: var(--creme); }
@@ -537,8 +569,9 @@
       border-left: 2px solid var(--line);
       padding-left: var(--s2);
     }
-    @media (max-width: 820px) {
-      .adresse .wrap { grid-template-columns: 1fr; gap: var(--s4); }
+    @media (min-width: 821px) {
+      .adresse .wrap { grid-template-columns: 1fr 1fr; gap: var(--s6); align-items: center; }
+      .adresse-photo { max-width: none; }
     }
 
     /* ============================================================
@@ -558,7 +591,7 @@
     .site-footer { background: var(--noir-3); padding: var(--s7) 0 var(--s4); }
     .footer-grid {
       display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      grid-template-columns: 1fr;
       gap: var(--s4);
       margin-bottom: var(--s6);
     }
@@ -583,11 +616,11 @@
     .footer-legal h2 { font-size: 1rem; font-family: var(--font-body); margin-bottom: var(--s1); color: var(--creme-dim); }
     .footer-legal p { font-size: 0.875rem; color: var(--creme-dim); max-width: none; }
     .footer-copy { margin-top: var(--s4); font-size: 0.875rem; color: var(--creme-dim); }
-    @media (max-width: 820px) {
+    @media (min-width: 481px) {
       .footer-grid { grid-template-columns: 1fr 1fr; }
     }
-    @media (max-width: 480px) {
-      .footer-grid { grid-template-columns: 1fr; }
+    @media (min-width: 821px) {
+      .footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
     }
 
     /* ============================================================
@@ -697,28 +730,28 @@
         <h2 class="reveal-line" data-split>Ce qui nous distingue du kebab d'à côté</h2>
 
         <div class="diff-list">
-          <div class="diff-item reveal" data-anim="up">
+          <div class="diff-item reveal" data-anim="left">
             <span class="diff-num">01</span>
             <div>
               <h3>La sauce blanche maison</h3>
               <p>Faite ici, pas sortie d'un bidon. L'avis qui revient le plus : « tu prends ketchup-mayo alors que la sauce blanche est maison ».</p>
             </div>
           </div>
-          <div class="diff-item reveal" data-anim="up">
+          <div class="diff-item reveal" data-anim="right">
             <span class="diff-num">02</span>
             <div>
               <h3>Le chou rouge</h3>
               <p>On est l'un des rares snacks du Havre à en proposer encore. Un détail, mais il change le sandwich.</p>
             </div>
           </div>
-          <div class="diff-item reveal" data-anim="up">
+          <div class="diff-item reveal" data-anim="left">
             <span class="diff-num">03</span>
             <div>
               <h3>Le döner kebab</h3>
               <p>Le classique de la maison, celui de l'enseigne « We love döner ». Viande grillée, pain frais, garniture au choix.</p>
             </div>
           </div>
-          <div class="diff-item reveal" data-anim="up">
+          <div class="diff-item reveal" data-anim="right">
             <span class="diff-num">04</span>
             <div>
               <h3>Des frites généreuses</h3>
@@ -994,6 +1027,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Observer.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
 
   <script>
@@ -1088,6 +1122,7 @@
 
         gsap.registerPlugin(ScrollTrigger);
         if (window.SplitText) gsap.registerPlugin(SplitText);
+        if (window.Observer) gsap.registerPlugin(Observer);
 
         document.documentElement.classList.add("anim-ready");
 
@@ -1123,34 +1158,55 @@
           });
         });
 
-        /* Blocs : variations selon data-anim */
+        /* Blocs : le mouvement dépend de data-anim (pas uniquement du fade) */
         document.querySelectorAll(".reveal").forEach(function (el) {
           var kind = el.getAttribute("data-anim") || "up";
-          var from = { opacity: 0, duration: 0.9, ease: "power2.out" };
-          if (kind === "up") from.y = 40;
-          if (kind === "scale") { from.scale = 0.9; from.transformOrigin = "center"; }
-          gsap.set(el, { opacity: 0 });
-          gsap.to(el, {
-            opacity: 1, y: 0, scale: 1,
-            duration: from.duration, ease: from.ease,
-            scrollTrigger: { trigger: el, start: "top 88%" }
-          });
+          var to = { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.9, ease: "power3.out",
+                     scrollTrigger: { trigger: el, start: "top 88%" } };
+          var from = { opacity: 0 };
+          if (kind === "up")    from.y = 44;
+          if (kind === "left")  { from.x = -56; to.ease = "power2.out"; }
+          if (kind === "right") { from.x = 56;  to.ease = "power2.out"; }
+          if (kind === "scale") { from.scale = 0.92; from.filter = "blur(6px)"; to.filter = "blur(0px)"; to.duration = 1.1; }
+          gsap.set(el, from);
+          gsap.to(el, to);
         });
 
-        /* Hero : léger parallaxe sur l'image */
+        /* Hero : parallaxe lente sur l'image */
         gsap.to(".hero-bg", {
-          yPercent: 12,
-          ease: "none",
+          yPercent: 12, ease: "none",
           scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
         });
 
-        /* Catégories de menu : léger décalage à l'entrée */
-        gsap.utils.toArray(".menu-cat").forEach(function (cat) {
+        /* Menu : les lignes se décalent à l'entrée, sens alterné par catégorie */
+        gsap.utils.toArray(".menu-cat").forEach(function (cat, i) {
           gsap.from(cat.querySelectorAll(".menu-row"), {
-            opacity: 0, x: -16, duration: 0.6, ease: "power2.out", stagger: 0.04,
+            opacity: 0, x: i % 2 ? 20 : -20, duration: 0.55, ease: "power2.out", stagger: 0.04,
             scrollTrigger: { trigger: cat, start: "top 82%" }
           });
+          /* scroll-spy : la pastille de la catégorie visible s'active */
+          ScrollTrigger.create({
+            trigger: cat, start: "top 45%", end: "bottom 45%",
+            onToggle: function (self) {
+              var link = document.querySelector('.menu-nav a[href="#' + cat.id + '"]');
+              if (link) link.classList.toggle("active", self.isActive);
+            }
+          });
         });
+
+        /* Header : se masque au scroll vers le bas (après le hero), réapparaît vers le haut — via Observer */
+        if (window.Observer) {
+          Observer.create({
+            type: "wheel,touch",
+            tolerance: 12,
+            onDown: function () {
+              if (!nav.classList.contains("open") && window.scrollY > window.innerHeight * 0.9) {
+                header.classList.add("hidden");
+              }
+            },
+            onUp: function () { header.classList.remove("hidden"); }
+          });
+        }
       });
     })();
   </script>
