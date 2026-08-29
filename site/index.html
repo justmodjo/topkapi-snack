@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 
-  <link rel="preload" as="image" href="assets/hero-topkapi.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/hero-topkapi.webp" type="image/webp" fetchpriority="high">
 
   <!-- Données structurées Restaurant (horaires réels, note réelle) -->
   <script type="application/ld+json">
@@ -102,6 +102,7 @@
     }
 
     img { max-width: 100%; display: block; }
+    picture { display: contents; }
     a { color: inherit; }
 
     h1, h2, h3 {
@@ -638,9 +639,12 @@
 
     <!-- ============================================================ HERO -->
     <section class="hero" id="accueil">
-      <img class="hero-bg" src="assets/hero-topkapi.jpg"
-           alt="Salle du Topkapi Snack : mur végétal, logo néon rose « topkapi » et brochette de döner lumineuse sur mur noir."
-           width="1500" height="1500" fetchpriority="high">
+      <picture>
+        <source srcset="assets/hero-topkapi.webp" type="image/webp">
+        <img class="hero-bg" src="assets/hero-topkapi.jpg"
+             alt="Salle du Topkapi Snack : mur végétal, logo néon rose « topkapi » et brochette de döner lumineuse sur mur noir."
+             width="1280" height="1280" fetchpriority="high">
+      </picture>
       <div class="wrap">
         <p class="hero-loc">Le Havre · 56 rue Raoul Dufy · près du square Saint-Roch</p>
         <h1 class="reveal-line" data-split>T'as faim ? On a la solution.</h1>
@@ -687,9 +691,12 @@
           <a class="btn btn-primary reveal" data-anim="up" href="https://mylightspeed.app/YYPYLRWV/C-ordering/menu" target="_blank" rel="noopener">Commander un Berliner</a>
         </div>
         <figure class="signature-photo reveal" data-anim="scale">
-          <img src="assets/berliner.jpg"
-               alt="Le Berliner, sandwich signature de Topkapi Snack, döner kebab au chou rouge et courgettes"
-               loading="lazy" width="1200" height="899">
+          <picture>
+            <source srcset="assets/berliner.webp" type="image/webp">
+            <img src="assets/berliner.jpg"
+                 alt="Le Berliner, sandwich signature de Topkapi Snack, döner kebab au chou rouge et courgettes"
+                 loading="lazy" width="1200" height="900">
+          </picture>
           <figcaption>Le Berliner — 8,50 €</figcaption>
         </figure>
       </div>
@@ -911,9 +918,12 @@
     <section class="section adresse" id="adresse">
       <div class="wrap">
         <div class="adresse-photo reveal" data-anim="up">
-          <img src="assets/devanture-topkapi.jpg"
-               alt="Devanture du Topkapi Snack la nuit : enseigne lumineuse « topkapi snack », terrasse avec tables et chaises, plantes."
-               loading="lazy" width="1200" height="1270">
+          <picture>
+            <source srcset="assets/devanture-topkapi.webp" type="image/webp">
+            <img src="assets/devanture-topkapi.jpg"
+                 alt="Devanture du Topkapi Snack la nuit : enseigne lumineuse « topkapi snack », terrasse avec tables et chaises, plantes."
+                 loading="lazy" width="1200" height="1270">
+          </picture>
         </div>
         <div>
           <p class="kicker reveal" data-anim="up">Nous trouver</p>
