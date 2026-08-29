@@ -7,12 +7,12 @@
 
   <!-- SEO — le site doit rester indexable (l'ancienne version bloquait les moteurs par erreur) -->
   <meta name="robots" content="index, follow">
-  <title>Topkapi Snack — Kebab, Berliner &amp; sauce blanche maison au Havre</title>
+  <title>Topkapi Snack · Kebab, Berliner &amp; sauce blanche maison au Havre</title>
   <meta name="description" content="Snack au Havre depuis plus de 15 ans. Le Berliner, le döner kebab, la sauce blanche maison et le chou rouge. 4,8/5 sur 419 avis. Commande en ligne, prêt en 15 min. 56 rue Raoul Dufy, 76600 Le Havre.">
   <link rel="canonical" href="https://topkapisnack.fr/">
 
   <meta property="og:type" content="restaurant">
-  <meta property="og:title" content="Topkapi Snack — Le Havre">
+  <meta property="og:title" content="Topkapi Snack · Le Havre">
   <meta property="og:description" content="Le Berliner, le döner kebab et la sauce blanche maison. Snack au Havre depuis plus de 15 ans. 4,8/5 sur 419 avis.">
   <meta property="og:url" content="https://topkapisnack.fr/">
   <meta property="og:locale" content="fr_FR">
@@ -22,7 +22,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;700&display=swap" rel="stylesheet">
 
   <link rel="preload" as="image" href="assets/hero-topkapi.webp" type="image/webp" fetchpriority="high">
 
@@ -60,7 +60,10 @@
   <style>
     /* ============================================================
        DESIGN SYSTEM — Direction A « L'enseigne »
-       Noir profond + rose néon (enseigne réelle) + vert végétal
+       Un seul accent : le rose néon de l'enseigne réelle.
+       Le vert reste celui, sombre, du vrai mur végétal — réservé
+       à la pastille « ouvert » et au filet des citations, jamais
+       en accent vif (anti-slop V9 / V10).
        ============================================================ */
     :root {
       --noir:      #0B0B0E;
@@ -69,7 +72,6 @@
       --rose:      #FF2D7E;
       --rose-2:    #FF6FA8;
       --vert:      #2E7D4F;
-      --vert-2:    #58C98C;
       --creme:     #F3EEE6;
       --creme-dim: rgba(243, 238, 230, 0.68);
       --line:      rgba(243, 238, 230, 0.16);
@@ -108,7 +110,7 @@
     h1, h2, h3 {
       font-family: var(--font-display);
       font-weight: 800;
-      line-height: 1.1;
+      line-height: 1.15;
       letter-spacing: -0.02em;
     }
 
@@ -121,24 +123,15 @@
 
     .surface-2 { background: var(--noir-2); }
 
-    /* Titre de section : petit label vert + gros titre.
-       Pas de badge « trait + label rose » (anti-slop V1). */
-    .kicker {
-      font-family: var(--font-body);
-      font-weight: 700;
-      font-size: 0.875rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--vert-2);
-      margin-bottom: var(--s2);
-    }
+    /* Chaque section ouvre directement sur son titre — pas de label
+       en majuscules dans une couleur d'accent au-dessus (anti-slop V1). */
     .section h2 {
       font-size: clamp(2rem, 6vw, 3.4rem);
       max-width: 18ch;
       margin-bottom: var(--s4);
     }
 
-    p { max-width: 62ch; }
+    p { max-width: 68ch; }
     .lead { font-size: clamp(1.15rem, 2.6vw, 1.5rem); line-height: 1.5; color: var(--creme); }
 
     /* ---------- Boutons ---------- */
@@ -147,13 +140,13 @@
       align-items: center;
       gap: var(--s1);
       min-height: 48px;
-      padding: 14px 26px;
+      padding: 0 var(--s3);
       font-family: var(--font-body);
       font-weight: 700;
       font-size: 1rem;
       text-decoration: none;
       border-radius: var(--radius);
-      border: 1.5px solid transparent;
+      border: 2px solid transparent;
       transition: transform 0.18s var(--ease), background 0.18s var(--ease), border-color 0.18s var(--ease), color 0.18s var(--ease);
     }
     .btn-primary { background: var(--rose); color: var(--noir); }
@@ -162,6 +155,7 @@
     .btn-primary:focus-visible { outline: 2px solid var(--creme); outline-offset: 3px; }
     .btn-ghost { border-color: var(--line); color: var(--creme); }
     .btn-ghost:hover { border-color: var(--rose); color: var(--rose-2); transform: translateY(-2px); }
+    .btn-ghost:active { transform: translateY(0); }
     .btn-ghost:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
 
     a.inline-link {
@@ -210,7 +204,7 @@
     .nav a {
       text-decoration: none;
       font-size: 0.95rem;
-      font-weight: 500;
+      font-weight: 400;
       color: var(--creme-dim);
       transition: color 0.18s var(--ease);
     }
@@ -230,7 +224,10 @@
         width: 48px; height: 48px;
         background: none; border: 1px solid var(--line); border-radius: var(--radius);
         color: var(--creme); cursor: pointer;
+        transition: border-color 0.18s var(--ease), color 0.18s var(--ease);
       }
+      .nav-toggle:hover { border-color: var(--rose); color: var(--rose-2); }
+      .nav-toggle:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
       .nav {
         position: fixed;
         inset: 0 0 0 auto;
@@ -286,10 +283,9 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px 12px;
+      gap: var(--s1) var(--s2);
       font-size: 0.9rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.02em;
       color: var(--creme-dim);
       margin-bottom: var(--s3);
     }
@@ -305,7 +301,7 @@
       display: inline-flex;
       align-items: center;
       gap: var(--s2);
-      padding: 10px 18px;
+      padding: var(--s1) var(--s2);
       margin-bottom: var(--s3);
       border: 1px solid var(--line);
       border-radius: 999px;
@@ -329,35 +325,28 @@
       color: var(--creme);
     }
     .dot {
-      width: 9px; height: 9px; border-radius: 50%;
-      background: var(--vert-2);
-      box-shadow: 0 0 0 0 rgba(88, 201, 140, 0.6);
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--vert);
+      box-shadow: 0 0 0 0 rgba(46, 125, 79, 0.6);
+      flex: 0 0 auto;
     }
-    .dot.closed { background: var(--rose); }
+    .dot.closed { background: var(--creme-dim); box-shadow: none; animation: none; }
     @media (prefers-reduced-motion: no-preference) {
       .dot { animation: pulse 2.6s var(--ease) infinite; }
     }
     @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(88,201,140,0.5); }
-      70% { box-shadow: 0 0 0 10px rgba(88,201,140,0); }
-      100% { box-shadow: 0 0 0 0 rgba(88,201,140,0); }
+      0% { box-shadow: 0 0 0 0 rgba(46, 125, 79, 0.5); }
+      70% { box-shadow: 0 0 0 9px rgba(46, 125, 79, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(46, 125, 79, 0); }
     }
 
     /* ============================================================
        PRÉSENTATION
        ============================================================ */
     .intro .lead + .lead { margin-top: var(--s3); }
-    .intro-note {
-      margin-top: var(--s3);
-      font-size: 0.9rem;
-      color: var(--creme-dim);
-      border-left: 2px solid var(--rose);
-      padding-left: var(--s2);
-    }
 
     /* ============================================================
-       SIGNATURE — LE BERLINER
-       Traitement « enseigne » : cadre néon rose autour du prix.
+       SIGNATURE — LE BERLINER : texte + photo réelle du plat
        ============================================================ */
     .signature .wrap {
       display: grid;
@@ -444,7 +433,7 @@
       min-height: 44px;
       padding: 8px 16px;
       font-size: 0.9rem;
-      font-weight: 500;
+      font-weight: 400;
       text-decoration: none;
       white-space: nowrap;
       color: var(--creme-dim);
@@ -466,12 +455,12 @@
     .menu-row {
       display: flex;
       align-items: baseline;
-      gap: 10px;
-      padding: 10px 0;
+      gap: var(--s1);
+      padding: var(--s1) 0;
       border-bottom: 1px solid var(--line);
     }
     .menu-row:last-child { border-bottom: none; }
-    .menu-row .name { font-weight: 500; }
+    .menu-row .name { color: var(--creme); }
     .menu-row .lead-dots {
       flex: 1;
       border-bottom: 1px dotted var(--line);
@@ -497,14 +486,14 @@
       font-weight: 800;
       font-size: clamp(4rem, 16vw, 9rem);
       line-height: 0.9;
-      color: #fff;
-      text-shadow: 0 0 14px rgba(255,45,126,0.75), 0 0 40px rgba(255,45,126,0.4);
+      color: var(--creme);
+      text-shadow: 0 0 14px rgba(255, 45, 126, 0.7), 0 0 40px rgba(255, 45, 126, 0.35);
     }
     .avis .big-score sup { font-size: 0.3em; color: var(--rose-2); text-shadow: none; top: -1.4em; }
     .avis .score-cap { color: var(--creme-dim); margin-bottom: var(--s5); }
     .avis-platforms { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s3); margin-bottom: var(--s6); }
     .avis-platforms li { font-size: 0.95rem; }
-    .avis-platforms b { font-family: var(--font-display); color: var(--rose-2); margin-right: 6px; }
+    .avis-platforms b { font-family: var(--font-display); color: var(--rose-2); margin-right: var(--s1); }
 
     .quotes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); }
     .quotes blockquote {
@@ -518,18 +507,18 @@
     /* ============================================================
        HORAIRES
        ============================================================ */
-    .hours-table { width: 100%; border-collapse: collapse; max-width: 520px; }
+    .hours-table { width: 100%; border-collapse: collapse; max-width: 520px; margin-top: var(--s3); }
     .hours-table th, .hours-table td {
       text-align: left;
-      padding: 14px 0;
+      padding: var(--s2) 0;
       border-bottom: 1px solid var(--line);
       font-weight: 400;
     }
-    .hours-table th { color: var(--creme-dim); font-weight: 500; width: 38%; }
+    .hours-table th { color: var(--creme-dim); width: 38%; }
     .hours-table tr.today th { color: var(--rose-2); }
-    .hours-table tr.today td { color: #fff; }
+    .hours-table tr.today td { color: var(--creme); }
     .hours-table td.closed { color: var(--creme-dim); }
-    .hours-status { margin-top: var(--s3); display: flex; align-items: center; gap: 10px; font-weight: 500; }
+    .hours-status { margin-top: var(--s3); display: flex; align-items: center; gap: var(--s1); }
 
     /* ============================================================
        ADRESSE / EXTÉRIEUR
@@ -573,13 +562,14 @@
       gap: var(--s4);
       margin-bottom: var(--s6);
     }
-    .footer-grid h2 { font-size: 1.5rem; margin-bottom: var(--s2); }
+    .footer-brand { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; letter-spacing: -0.03em; margin-bottom: var(--s2); }
+    .footer-brand span { color: var(--rose); }
     .footer-grid h3 {
       font-family: var(--font-body);
       font-size: 0.875rem;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--vert-2);
+      color: var(--creme-dim);
       margin-bottom: var(--s2);
     }
     .footer-grid address { font-style: normal; font-size: 0.95rem; line-height: 1.7; color: var(--creme-dim); }
@@ -663,7 +653,7 @@
         </div>
 
         <div class="hero-actions reveal" data-anim="up">
-          <a class="btn btn-primary" href="https://mylightspeed.app/YYPYLRWV/C-ordering/menu" target="_blank" rel="noopener">Commander en ligne — prêt en 15 min</a>
+          <a class="btn btn-primary" href="https://mylightspeed.app/YYPYLRWV/C-ordering/menu" target="_blank" rel="noopener">Commander en ligne · prêt en 15 min</a>
           <a class="btn btn-ghost" href="#menu">Voir le menu et les prix</a>
         </div>
       </div>
@@ -672,13 +662,11 @@
     <!-- ============================================================ PRÉSENTATION -->
     <section class="section intro" id="presentation">
       <div class="wrap">
-        <p class="kicker reveal" data-anim="up">Le lieu</p>
         <h2 class="reveal-line" data-split>Un snack qui ne ressemble pas aux autres</h2>
         <p class="lead reveal" data-anim="up">Depuis plus de 15 ans, Topkapi Snack sert le quartier Raoul Dufy, à deux pas du square Saint-Roch.</p>
         <p class="lead reveal" data-anim="up">Le décor tranche avec le snack habituel : néon rose, enseigne « We love döner », brochette de döner lumineuse, et un mur végétal qui court sur toute la salle. Sombre, vivant, plus proche d'un bar que d'une sandwicherie.</p>
-        <p class="lead reveal" data-anim="up">Côté cuisine, viande travaillée sur place et frites servies généreuses. Le reste, on vous le montre juste en dessous.</p>
-        <!-- TODO client : confirmer l'ancienneté exacte (le site actuel dit « 15 ans », un avis parle de « 20 ans »). -->
-        <p class="intro-note reveal" data-anim="up">Ancienneté à confirmer avec le propriétaire avant mise en ligne : 15 ou 20 ans.</p>
+        <p class="lead reveal" data-anim="up">Côté cuisine, tout est travaillé sur place. Le reste, on vous le montre juste en dessous.</p>
+        <!-- TODO client : confirmer l'ancienneté exacte avant mise en ligne (site actuel « 15 ans », un avis parle de « 20 ans »). Ajuster ce texte + le JSON-LD si besoin. -->
       </div>
     </section>
 
@@ -686,10 +674,9 @@
     <section class="section surface-2 signature" id="signature">
       <div class="wrap">
         <div>
-          <p class="kicker reveal" data-anim="up">Notre signature</p>
-          <h2 class="reveal-line" data-split>Le Berliner</h2>
+          <h2 class="reveal-line" data-split>Le Berliner, notre signature</h2>
           <p class="reveal" data-anim="up">Servi sur un pain type burger, pas une pita. Viande, fromage émietté façon feta, salade, et des frites avec.</p>
-          <p class="reveal" data-anim="up">C'est ce qu'on nous réclame le plus — sur Instagram comme dans les avis Google.</p>
+          <p class="reveal" data-anim="up">C'est ce qu'on nous réclame le plus, sur Instagram comme dans les avis Google.</p>
           <a class="btn btn-primary reveal" data-anim="up" href="https://mylightspeed.app/YYPYLRWV/C-ordering/menu" target="_blank" rel="noopener">Commander un Berliner</a>
         </div>
         <figure class="signature-photo reveal" data-anim="scale">
@@ -699,7 +686,7 @@
                  alt="Le Berliner, sandwich signature de Topkapi Snack, döner kebab au chou rouge et courgettes"
                  loading="lazy" width="1200" height="900">
           </picture>
-          <figcaption>Le Berliner — 8,50 €</figcaption>
+          <figcaption>Le Berliner · 8,50 €</figcaption>
         </figure>
       </div>
     </section>
@@ -707,7 +694,6 @@
     <!-- ============================================================ CE QUI NOUS DISTINGUE -->
     <section class="section intro" id="difference">
       <div class="wrap">
-        <p class="kicker reveal" data-anim="up">La différence</p>
         <h2 class="reveal-line" data-split>Ce qui nous distingue du kebab d'à côté</h2>
 
         <div class="diff-list">
@@ -746,7 +732,6 @@
     <!-- ============================================================ MENU -->
     <section class="section surface-2" id="menu">
       <div class="wrap">
-        <p class="kicker reveal" data-anim="up">Carte complète</p>
         <h2 class="reveal-line" data-split>Le menu et les prix</h2>
 
         <div class="menu-intro reveal" data-anim="up">
@@ -785,7 +770,7 @@
             <li class="menu-row"><span class="name">Américain 3 steaks</span><span class="lead-dots"></span><span class="price">7,50 €</span></li>
             <li class="menu-row"><span class="name">Köfte</span><span class="lead-dots"></span><span class="price">7,50 €</span></li>
             <li class="menu-row"><span class="name">Chicken</span><span class="lead-dots"></span><span class="price">7,50 €</span></li>
-            <li class="menu-row"><span class="name">Berliner<span class="flag">Notre signature — pain burger, feta, salade, frites</span></span><span class="lead-dots"></span><span class="price">8,50 €</span></li>
+            <li class="menu-row"><span class="name">Berliner<span class="flag">Notre signature · pain burger, feta, salade, frites</span></span><span class="lead-dots"></span><span class="price">8,50 €</span></li>
           </ul>
         </div>
 
@@ -837,12 +822,12 @@
         <div class="menu-cat" id="menu-boissons">
           <h3>Boissons</h3>
           <ul class="menu-list">
-            <li class="menu-row"><span class="name">Canette — Coca, Coca Zéro, Oasis, Fanta Orange, Fanta Citron, 7 Up</span><span class="lead-dots"></span><span class="price">2,00 €</span></li>
+            <li class="menu-row"><span class="name">Canette (Coca, Coca Zéro, Oasis, Fanta Orange, Fanta Citron, 7 Up)</span><span class="lead-dots"></span><span class="price">2,00 €</span></li>
             <li class="menu-row"><span class="name">7 Up Mojito</span><span class="lead-dots"></span><span class="price">2,00 €</span></li>
             <li class="menu-row"><span class="name">Eau</span><span class="lead-dots"></span><span class="price">1,50 €</span></li>
             <li class="menu-row"><span class="name">Red Bull</span><span class="lead-dots"></span><span class="price">3,00 €</span></li>
-            <li class="menu-row"><span class="name">Bouteille — Coca-Cola, Fanta Orange, Tropico</span><span class="lead-dots"></span><span class="price">4,00 €</span></li>
-            <li class="menu-row"><span class="name">Efes — bière turque</span><span class="lead-dots"></span><span class="price">4,50 €</span></li>
+            <li class="menu-row"><span class="name">Bouteille (Coca-Cola, Fanta Orange, Tropico)</span><span class="lead-dots"></span><span class="price">4,00 €</span></li>
+            <li class="menu-row"><span class="name">Efes (bière turque)</span><span class="lead-dots"></span><span class="price">4,50 €</span></li>
             <li class="menu-row"><span class="name">Vin rouge, demi</span><span class="lead-dots"></span><span class="price">8,00 €</span></li>
             <li class="menu-row"><span class="name">Vin rosé, demi</span><span class="lead-dots"></span><span class="price">8,00 €</span></li>
           </ul>
@@ -868,15 +853,14 @@
     <!-- ============================================================ AVIS -->
     <section class="section avis" id="avis">
       <div class="wrap">
-        <p class="kicker reveal" data-anim="up">La confiance</p>
         <h2 class="reveal-line" data-split>4,8/5, et ça tient sur toutes les plateformes</h2>
 
         <p class="big-score reveal" data-anim="scale">4,8<sup>/5</sup></p>
         <p class="score-cap reveal" data-anim="up">419 avis · Restaurant Guru</p>
 
         <ul class="avis-platforms reveal" data-anim="up">
-          <li><b>4,8</b> Restaurant Guru — 419 avis</li>
-          <li><b>4,6</b> Bottin.fr — 290+ avis</li>
+          <li><b>4,8</b> Restaurant Guru · 419 avis</li>
+          <li><b>4,6</b> Bottin.fr · 290+ avis</li>
           <li><b>4,6</b> Google</li>
         </ul>
 
@@ -886,11 +870,11 @@
                Pas d'avatar placeholder (anti-slop). -->
           <blockquote class="reveal" data-anim="up">
             <p>« Un des rares à proposer encore du chou rouge. »</p>
-            <footer>Avis client — source à confirmer</footer>
+            <footer>Avis client · source à confirmer</footer>
           </blockquote>
           <blockquote class="reveal" data-anim="up">
             <p>« Tu prends ketchup-mayo alors que la sauce blanche est faite maison. »</p>
-            <footer>Avis client — source à confirmer</footer>
+            <footer>Avis client · source à confirmer</footer>
           </blockquote>
         </div>
       </div>
@@ -899,8 +883,8 @@
     <!-- ============================================================ HORAIRES -->
     <section class="section surface-2" id="horaires">
       <div class="wrap">
-        <p class="kicker reveal" data-anim="up">Ouvert 6 jours sur 7</p>
         <h2 class="reveal-line" data-split>Horaires</h2>
+        <p class="reveal" data-anim="up">Ouvert du mardi au dimanche, midi et soir. Fermé le lundi.</p>
         <table class="hours-table reveal" data-anim="up">
           <tbody id="hoursBody">
             <tr data-day="1"><th scope="row">Lundi</th><td class="closed">Fermé</td></tr>
@@ -928,7 +912,6 @@
           </picture>
         </div>
         <div>
-          <p class="kicker reveal" data-anim="up">Nous trouver</p>
           <h2 class="reveal-line" data-split>56 rue Raoul Dufy, Le Havre</h2>
           <address class="reveal" data-anim="up">
             Topkapi Snack<br>
@@ -965,7 +948,7 @@
     <div class="wrap">
       <div class="footer-grid">
         <div>
-          <h2>topkapi<span style="color:var(--rose)">.</span></h2>
+          <p class="footer-brand">topkapi<span>.</span></p>
           <address>
             56 rue Raoul Dufy, 76600 Le Havre<br>
             <a href="tel:+33235216728">02 35 21 67 28</a>
@@ -1003,7 +986,7 @@
         <p>Contenu à compléter avec les informations légales de l'établissement (raison sociale, SIRET, hébergeur, directeur de la publication).</p>
       </div>
 
-      <p class="footer-copy">© 2026 Topkapi Snack — Le Havre. Tous droits réservés.</p>
+      <p class="footer-copy">© 2026 Topkapi Snack, Le Havre. Tous droits réservés.</p>
     </div>
   </footer>
 
