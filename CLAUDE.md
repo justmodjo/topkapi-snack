@@ -13,6 +13,7 @@ Je crée des sites web premium livrés en 7 jours grâce à l'IA.
 @rules/visual-slop.md
 @rules/animate-css.md
 @rules/avoid-ai-writing.md
+@rules/registre-visuel-clean-tech.md
 
 ---
 
